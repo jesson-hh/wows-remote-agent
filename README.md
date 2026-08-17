@@ -38,7 +38,7 @@ C:\ProgramData\WoWSRemoteAgent\logs\audit.jsonl
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
-irm https://raw.githubusercontent.com/jesson-hh/wows-remote-agent/main/scripts/bootstrap.ps1 | iex
+irm https://raw.githubusercontent.com/jesson-hh/wows-remote-agent/v0.1.0/scripts/bootstrap.ps1 | iex
 ```
 
 这是方便首次安装的一行命令，会直接执行 GitHub 上的脚本。安全要求更高时，请先下载并阅读 `bootstrap.ps1`，确认仓库和版本后再运行；生产环境建议固定到具体 release 标签，而不是长期跟随 `main`。
@@ -56,7 +56,7 @@ irm https://raw.githubusercontent.com/jesson-hh/wows-remote-agent/main/scripts/b
 如果不希望安装器管理 Tailscale：
 
 ```powershell
-irm https://raw.githubusercontent.com/jesson-hh/wows-remote-agent/main/scripts/bootstrap.ps1 -OutFile "$env:TEMP\wows-bootstrap.ps1"
+irm https://raw.githubusercontent.com/jesson-hh/wows-remote-agent/v0.1.0/scripts/bootstrap.ps1 -OutFile "$env:TEMP\wows-bootstrap.ps1"
 & "$env:TEMP\wows-bootstrap.ps1" -SkipTailscale
 ```
 
@@ -191,7 +191,7 @@ REST 等价接口位于 `/v1/*`，全部需要 `Authorization: Bearer ...`，只
 
 ## 更新
 
-重新运行最快安装命令即可覆盖程序文件并保留现有 `config.json`、校准点、访问令牌与日志。安装前仍建议备份：
+重新运行同一条命令可重装当前固定版本，并保留现有 `config.json`、校准点、访问令牌与日志。升级时把命令中的 `v0.1.0` 替换为 GitHub Releases 页面列出的新版本。安装或升级前仍建议备份：
 
 ```powershell
 Copy-Item 'C:\ProgramData\WoWSRemoteAgent\config.json' "$env:USERPROFILE\Desktop\wows-agent-config.backup.json"

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Repository = "jesson-hh/wows-remote-agent",
-    [string]$Ref = "main",
+    [string]$Ref = "v0.1.0",
     [string]$GamePath = "",
     [int]$Port = 8765,
     [switch]$SkipTailscale,
