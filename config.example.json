@@ -1,0 +1,59 @@
+{
+  "listen": {
+    "host": "0.0.0.0",
+    "port": 8765
+  },
+  "auth": {
+    "token": "replace-this-with-a-random-token-at-least-32-characters-long"
+  },
+  "game": {
+    "executable": "C:\\Games\\World_of_Warships\\WorldOfWarships.exe",
+    "arguments": [],
+    "process_names": [
+      "WorldOfWarships64.exe",
+      "WorldOfWarships.exe"
+    ],
+    "window_title_contains": [
+      "World of Warships",
+      "战舰世界"
+    ]
+  },
+  "safety": {
+    "allow_direct_actions": false,
+    "max_workflow_steps": 30,
+    "max_wait_ms": 15000,
+    "max_workflow_seconds": 120
+  },
+  "targets": {},
+  "workflows": {
+    "open_game": {
+      "description": "启动游戏，等待游戏窗口出现并聚焦",
+      "requires_confirmation": false,
+      "steps": [
+        { "action": "launch" },
+        { "action": "wait_for_game", "ms": 90000 }
+      ]
+    },
+    "enter_coop": {
+      "description": "使用本机校准的位置选择合作模式",
+      "requires_confirmation": false,
+      "steps": [
+        { "action": "focus" },
+        { "action": "click", "target": "battle_type_button" },
+        { "action": "wait", "ms": 1000 },
+        { "action": "click", "target": "coop_mode" },
+        { "action": "wait", "ms": 500 },
+        { "action": "click", "target": "confirm_mode" }
+      ]
+    },
+    "start_battle": {
+      "description": "点击开始战斗；必须在用户当次明确确认后执行",
+      "requires_confirmation": true,
+      "steps": [
+        { "action": "focus" },
+        { "action": "click", "target": "battle_button" }
+      ]
+    }
+  },
+  "audit_log": "C:\\ProgramData\\WoWSRemoteAgent\\logs\\audit.jsonl"
+}

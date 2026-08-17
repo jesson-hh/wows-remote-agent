@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wows-remote-agent"
+version = "0.1.0"
+description = "A constrained Windows remote-control agent for launching and navigating World of Warships menus over MCP."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "WoWS Remote Agent contributors" }]
+dependencies = [
+  "fastapi>=0.116,<1",
+  "mcp>=2,<3",
+  "pillow>=11,<13",
+  "psutil>=7,<8",
+  "uvicorn[standard]>=0.35,<1",
+]
+
+[project.optional-dependencies]
+test = [
+  "httpx>=0.28,<1",
+  "pytest>=8.4,<10",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+wows-remote-agent = "wows_remote_agent.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wows_remote_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
